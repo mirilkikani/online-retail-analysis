@@ -6,9 +6,10 @@ Analysis of two years of transactions from a UK-based online gift retailer, usin
 How does revenue develop over the year, and what drives the peaks?
 
 ## Data
-- **Source:** Online Retail II dataset (UCI Machine Learning Repository)
-- **Period:** 1 Dec 2009 - 9 Dec 2011
-- **After cleaning:** 776,577 rows. Cancelled invoices, returns (quantity <= 0), zero prices and rows without a customer ID were removed.
+- **Source:** Online Retail II (Daqing Chen), UCI Machine Learning Repository, licence CC BY 4.0: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+- **Raw data:** 1,067,371 rows, 1 Dec 2009 - 9 Dec 2011. The raw data is not included in this repo.
+- **Cleaning (in DuckDB/SQL):** removed duplicate rows (34,335), cancelled invoices (19,494), returns with quantity <= 0 (22,950), zero prices (6,207), rows without a customer ID (243,007) and non-product stock codes such as postage and fees. One row can have several problems, so these counts overlap.
+- **After cleaning:** 776,577 rows (72.8%), 5,852 customers, 36,594 orders, 4,619 products, 41 countries, GBP 17.07M revenue.
 - December 2011 is left out of the monthly analysis because the data ends on 9 December.
 
 ## Findings
@@ -49,6 +50,24 @@ Customers were grouped by the month of their first purchase (cohorts).
 
 **What a business could do with this:** protect the Champions with loyalty offers, run win-back campaigns for the "At risk" group, and focus on getting first-time buyers to order a second time soon after their first order.
 <!-- END-ANALYSIS -->
+
+## RFM segments at a glance
+Snapshot date: 10 Dec 2011. Rules (R = recency score, F = frequency score, 1-5 each): Champions R >= 4 and F >= 4; Loyal R >= 3 and F >= 3; Recent R >= 4; At risk R <= 2 and F >= 3; Hibernating R <= 2; all others are Needs attention.
+
+| Segment | Customers | % of customers | % of revenue | Avg. orders | Avg. days since last order |
+|---|---|---|---|---|---|
+| Champions | 1,470 | 25.1 | 69.1 | 15.6 | 20.5 |
+| Loyal | 1,211 | 20.7 | 14.4 | 5.4 | 79.1 |
+| Recent | 450 | 7.7 | 2.4 | 1.5 | 27.7 |
+| Needs attention | 380 | 6.5 | 1.2 | 1.4 | 106.1 |
+| At risk | 830 | 14.2 | 9.4 | 5.0 | 365.6 |
+| Hibernating | 1,511 | 25.8 | 3.6 | 1.2 | 458.3 |
+
+## Limitations
+- Customers whose first order is in December 2009 may have bought before the data starts, so this cohort is not purely new customers.
+- December 2011 is excluded because the data ends on 9 December.
+- Rows without a customer ID (22.8% of the raw data) cannot be used for customer analysis (RFM, retention).
+- The findings are descriptive, not causal: the data shows what happened, not why.
 
 ## Project structure
 - `notebooks/` - data cleaning, exploration, segmentation and retention notebooks
