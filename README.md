@@ -76,3 +76,9 @@ Snapshot date: 10 Dec 2011. Rules (R = recency score, F = frequency score, 1-5 e
 
 ## Tools
 Python, DuckDB, SQL, pandas, matplotlib, Jupyter
+
+## What went wrong
+
+- **Messy raw data.** Of 1,067,371 rows, 22.8% had no customer ID and 3.2% were duplicates. After cleaning, 776,577 rows (72.8%) remained.
+- **Incomplete last month.** The data ends on 9 December 2011, so I left December 2011 out of the monthly comparison.
+- **Still weak:** rows without a customer ID are excluded, so the results do not cover all sales.
